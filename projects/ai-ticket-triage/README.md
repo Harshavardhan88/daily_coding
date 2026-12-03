@@ -2,7 +2,14 @@
 
 A practice project for routing short support messages to billing, account, or technical queues. When the model is unsure, a person should review the ticket.
 
-## Run it
+## Try it without installing anything
+
+- [Live interactive classifier](https://harsha-ai-ticket-triage.poeticvanilla4.chatgpt.site/) · [21-second walkthrough](https://harsha-ai-ticket-triage.poeticvanilla4.chatgpt.site/demo.mp4)
+- [Billing screenshot](https://harsha-ai-ticket-triage.poeticvanilla4.chatgpt.site/billing-route.jpg) · [Manual review screenshot](https://harsha-ai-ticket-triage.poeticvanilla4.chatgpt.site/manual-review.jpg)
+
+The JS implementation in `web/` runs the same TF-IDF features and logistic-regression coefficients exported from the Python model. It does not send ticket text to a server. To preview it locally, run `python -m http.server 8001 --directory web`, then open http://localhost:8001. To regenerate the model with the Python dependencies installed, run `python export_model.py` from this project folder.
+
+## Run the Python API
 
 Use Python 3.12 from this folder.
 
@@ -24,7 +31,7 @@ Open http://127.0.0.1:8000/docs. Submit `{"text":"duplicate charge on invoice"}`
 3. The highest score determines a suggested label. Below 0.55, the route is `manual_review`, while the suggestion and its score remain visible.
 4. SQLite persists the generated ID, suggested label, score and destination. The GET endpoint uses a parameterized lookup.
 
-There are 18 synthetic samples and no external AI service or key. Training happens at startup. The integration test's billing input is a training example, so it does not establish accuracy on production data. Scores are not calibrated. No public deployment, authentication, rate limiting, real helpdesk integration or model evaluation is claimed. The Dockerfile provides a packaging example; its image was not tested here.
+There are 18 synthetic samples and no external AI service or key. Training happens at startup. The integration test's billing input is a training example, so it does not establish accuracy on production data. Scores are not calibrated. The FastAPI service is not deployed publicly. The browser demo runs locally in the visitor’s browser and does not call that API. Neither version claims production readiness or real-world model accuracy. No authentication, rate limiting or live helpdesk integration is provided. The Dockerfile provides a packaging example; its image was not tested here.
 
 ## Tests
 
